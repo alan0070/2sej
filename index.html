@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+  />
+  <title>이세정 VS 이민현</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg1: #fff8fb;
+      --bg2: #f2f4ff;
+      --card: rgba(255, 255, 255, 0.9);
+      --text: #2a2a38;
+      --sub: #73738a;
+      --accent: #8d95ff;
+      --accent-dark: #6973ff;
+      --pink: #ffb8cd;
+      --line: rgba(90, 90, 130, 0.08);
+      --shadow: 0 14px 40px rgba(82, 67, 130, 0.12);
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, #fffefc 0%, transparent 30%),
+        radial-gradient(circle at top right, #f4ecff 0%, transparent 30%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      min-height: 100vh;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 18px 16px 28px;
+    }
+
+    .header {
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 29px;
+      letter-spacing: -0.5px;
+    }
+
+    .header p {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: var(--sub);
+    }
+
+    .score-board {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.65);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+    }
+
+    .vs {
+      font-size: 20px;
+      font-weight: 800;
+      color: #8d8db1;
+    }
+
+    .player {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 8px 18px rgba(90, 80, 140, 0.08);
+    }
+
+    .portrait-wrap {
+      padding: 10px 10px 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(248,246,255,0.95));
+    }
+
+    .portrait-card {
+      aspect-ratio: 0.82 / 1;
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #fff6fa, #f2f4ff);
+      border: 1px solid rgba(120, 120, 170, 0.08);
+      position: relative;
+    }
+
+    .player-info {
+      padding: 12px 10px 14px;
+      text-align: center;
+      background: rgba(255,255,255,0.92);
+    }
+
+    .name {
+      font-weight: 800;
+      font-size: 21px;
+      letter-spacing: -0.3px;
+    }
+
+    .score {
+      margin-top: 4px;
+      font-size: 29px;
+      font-weight: 800;
+      color: var(--accent-dark);
+    }
+
+    .choice-area {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .choice-card {
+      background: rgba(255,255,255,0.88);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 14px;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(75, 60, 120, 0.08);
+    }
+
+    .choice-label {
+      font-size: 13px;
+      color: var(--sub);
+      margin-bottom: 10px;
+    }
+
+    .choice-value {
+      min-height: 44px;
+      font-size: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .status {
+      margin-top: 14px;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 14px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(75, 60, 120, 0.06);
+    }
+
+    .round {
+      font-size: 14px;
+      color: var(--sub);
+    }
+
+    .message {
+      margin-top: 8px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .btns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .play-btn,
+    .reset-btn,
+    .close-btn {
+      border: none;
+      cursor: pointer;
+      border-radius: 20px;
+      font-weight: 800;
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .play-btn {
+      background: linear-gradient(180deg, #b8beff, #97a0ff);
+      color: white;
+      padding: 16px 8px;
+      font-size: 16px;
+      box-shadow: 0 12px 20px rgba(114, 125, 255, 0.28);
+    }
+
+    .play-btn:active,
+    .reset-btn:active,
+    .close-btn:active {
+      transform: scale(0.98);
+    }
+
+    .reset-wrap {
+      margin-top: 12px;
+    }
+
+    .reset-btn {
+      width: 100%;
+      background: #252535;
+      color: white;
+      padding: 14px;
+      font-size: 15px;
+    }
+
+    .history {
+      margin-top: 14px;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+      font-size: 14px;
+      color: #5e5e78;
+      line-height: 1.6;
+      min-height: 62px;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 23, 48, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .overlay.show {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 360px;
+      background: white;
+      border-radius: 28px;
+      padding: 20px 18px 18px;
+      text-align: center;
+      box-shadow: 0 24px 54px rgba(0,0,0,0.18);
+      animation: pop 0.2s ease;
+    }
+
+    @keyframes pop {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .modal h2 {
+      margin: 8px 0 6px;
+      font-size: 27px;
+      letter-spacing: -0.4px;
+    }
+
+    .modal p {
+      margin: 0 0 14px;
+      color: var(--sub);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .close-btn {
+      width: 100%;
+      background: linear-gradient(180deg, #ffb0ca, #ff93b6);
+      color: white;
+      padding: 14px;
+      font-size: 16px;
+    }
+
+    .jelly-box {
+      width: 180px;
+      height: 190px;
+      margin: 0 auto 4px;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.7);
+      filter: blur(0.3px);
+    }
+
+    .sparkle.s1 { top: 16px; left: 14px; }
+    .sparkle.s2 { top: 42px; right: 18px; }
+    .sparkle.s3 { bottom: 24px; left: 32px; }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <h1>✊ 이세정 VS 이민현 ✋</h1>
+      <p>3판 2선승 가위바위보</p>
+    </div>
+
+    <div class="score-board">
+      <div class="player">
+        <div class="portrait-wrap">
+          <div class="portrait-card">
+            <svg viewBox="0 0 260 320" aria-label="이세정 캐릭터">
+              <defs>
+                <linearGradient id="sgBg" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#fff6f9"/>
+                  <stop offset="100%" stop-color="#eef1ff"/>
+                </linearGradient>
+                <linearGradient id="sgHair" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#17151a"/>
+                  <stop offset="100%" stop-color="#2a242c"/>
+                </linearGradient>
+                <linearGradient id="sgSkin" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#f7ddd1"/>
+                  <stop offset="100%" stop-color="#f2d3c5"/>
+                </linearGradient>
+                <linearGradient id="sgTop" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#2b2634"/>
+                  <stop offset="100%" stop-color="#1d1925"/>
+                </linearGradient>
+              </defs>
+
+              <rect width="260" height="320" fill="url(#sgBg)"/>
+              <circle cx="42" cy="28" r="4" fill="#ffffff" opacity="0.7"/>
+              <circle cx="212" cy="44" r="5" fill="#ffffff" opacity="0.55"/>
+              <circle cx="232" cy="250" r="3" fill="#ffffff" opacity="0.5"/>
+
+              <rect x="0" y="240" width="260" height="80" fill="#fffafc" opacity="0.72"/>
+
+              <!-- hair -->
+              <path d="M77 70 C84 32, 137 20, 180 42 C212 58, 226 100, 216 150 C206 193, 193 220, 191 266
+                       L146 272 C143 239, 143 184, 141 159 C139 122, 103 127, 78 111 C67 104, 69 85, 77 70Z"
+                    fill="url(#sgHair)"/>
+              <path d="M64 108 C61 76, 90 46, 132 42 C174 38, 200 61, 208 94 C216 126, 208 165, 195 204
+                       C186 229, 177 250, 175 278 L112 278 C113 239, 113 204, 105 172 C96 136, 73 144, 64 108Z"
+                    fill="url(#sgHair)"/>
+
+              <!-- neck -->
+              <rect x="111" y="170" width="34" height="40" rx="14" fill="url(#sgSkin)"/>
+
+              <!-- face -->
+              <path d="M92 88 C104 64, 132 56, 154 63 C176 70, 188 91, 188 120 C188 156, 170 190, 139 198
+                       C108 205, 84 180, 79 146 C75 122, 80 103, 92 88Z"
+                    fill="url(#sgSkin)"/>
+
+              <!-- bangs -->
+              <path d="M83 92 C97 57, 136 46, 168 56 C182 60, 194 70, 201 84
+                       C181 78, 163 77, 145 85 C131 91, 119 103, 104 108 C95 111, 87 104, 83 92Z"
+                    fill="#18161c"/>
+
+              <!-- eyes -->
+              <ellipse cx="118" cy="124" rx="7.5" ry="5.3" fill="#2b2530"/>
+              <ellipse cx="156" cy="122" rx="7.8" ry="5.5" fill="#2b2530"/>
+              <circle cx="120" cy="123" r="1.4" fill="#fff" opacity="0.95"/>
+              <circle cx="158" cy="121" r="1.4" fill="#fff" opacity="0.95"/>
+
+              <!-- brows -->
+              <path d="M107 113 Q118 106 129 111" stroke="#4a3f47" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              <path d="M146 111 Q157 105 167 108" stroke="#4a3f47" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+
+              <!-- nose -->
+              <path d="M138 130 Q141 139 136 146" stroke="#c89c93" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+              <!-- lips -->
+              <path d="M126 160 Q139 167 151 159" stroke="#d98d94" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <path d="M129 159 Q139 163 148 158" stroke="#e7a2aa" stroke-width="3.1" fill="none" stroke-linecap="round" opacity="0.9"/>
+
+              <!-- blush -->
+              <ellipse cx="109" cy="145" rx="10" ry="5" fill="#f2b6ba" opacity="0.28"/>
+              <ellipse cx="163" cy="144" rx="10" ry="5" fill="#f2b6ba" opacity="0.25"/>
+
+              <!-- pearl earring -->
+              <circle cx="189" cy="145" r="6" fill="#f8f6ff"/>
+              <circle cx="189" cy="145" r="2" fill="#dad7e7"/>
+
+              <!-- top -->
+              <path d="M75 230 C93 207, 108 201, 127 201 C146 201, 164 208, 183 228
+                       L201 320 L53 320 Z"
+                    fill="url(#sgTop)"/>
+              <circle cx="92" cy="254" r="4" fill="#d85c75"/>
+              <circle cx="112" cy="268" r="4" fill="#d85c75"/>
+              <circle cx="140" cy="251" r="4" fill="#d85c75"/>
+              <circle cx="164" cy="267" r="4" fill="#d85c75"/>
+              <circle cx="184" cy="249" r="4" fill="#d85c75"/>
+            </svg>
+          </div>
+        </div>
+        <div class="player-info">
+          <div class="name">이세정</div>
+          <div class="score" id="sejeongScore">0</div>
+        </div>
+      </div>
+
+      <div class="vs">VS</div>
+
+      <div class="player">
+        <div class="portrait-wrap">
+          <div class="portrait-card">
+            <svg viewBox="0 0 260 320" aria-label="이민현 캐릭터">
+              <defs>
+                <linearGradient id="mhBg" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#f7f9ff"/>
+                  <stop offset="100%" stop-color="#eef5ff"/>
+                </linearGradient>
+                <linearGradient id="mhHair" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#1d1b21"/>
+                  <stop offset="100%" stop-color="#2d2a35"/>
+                </linearGradient>
+                <linearGradient id="mhSkin" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#f4d9cb"/>
+                  <stop offset="100%" stop-color="#efcfbe"/>
+                </linearGradient>
+                <linearGradient id="mhShirt" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#dce7ff"/>
+                  <stop offset="100%" stop-color="#bcd0ff"/>
+                </linearGradient>
+              </defs>
+
+              <rect width="260" height="320" fill="url(#mhBg)"/>
+              <circle cx="42" cy="30" r="4" fill="#ffffff" opacity="0.7"/>
+              <circle cx="210" cy="42" r="5" fill="#ffffff" opacity="0.55"/>
+              <circle cx="230" cy="252" r="3" fill="#ffffff" opacity="0.5"/>
+
+              <rect x="0" y="240" width="260" height="80" fill="#fbfdff" opacity="0.76"/>
+
+              <!-- neck -->
+              <rect x="113" y="178" width="34" height="34" rx="12" fill="url(#mhSkin)"/>
+
+              <!-- face -->
+              <path d="M98 85 C111 68, 139 62, 160 69 C180 76, 191 95, 191 123
+                       C191 157, 173 188, 142 194 C113 200, 88 181, 83 149
+                       C79 122, 85 101, 98 85Z"
+                    fill="url(#mhSkin)"/>
+
+              <!-- hair -->
+              <path d="M87 102 C78 72, 101 44, 144 42 C178 40, 202 56, 207 78
+                       C197 74, 190 74, 179 79 C164 86, 153 100, 137 105
+                       C122 110, 110 103, 101 107 C95 109, 90 107, 87 102Z"
+                    fill="url(#mhHair)"/>
+              <path d="M159 44 C188 44, 207 56, 212 78 C216 96, 211 110, 201 124
+                       C198 108, 194 98, 185 89 C176 80, 162 73, 147 73
+                       C137 73, 130 69, 127 63 C133 50, 144 44, 159 44Z"
+                    fill="url(#mhHair)"/>
+              <path d="M107 56 C99 60, 92 67, 88 78 C85 88, 87 97, 93 107
+                       C105 94, 112 85, 114 69 C115 63, 112 58, 107 56Z"
+                    fill="url(#mhHair)"/>
+
+              <!-- brows -->
+              <path d="M109 113 Q121 107 132 109" stroke="#473f47" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+              <path d="M147 109 Q158 104 169 106" stroke="#473f47" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+
+              <!-- eyes -->
+              <ellipse cx="121" cy="123" rx="8" ry="4.8" fill="#2c2732"/>
+              <ellipse cx="158" cy="121" rx="8.2" ry="4.9" fill="#2c2732"/>
+              <circle cx="123" cy="122" r="1.3" fill="#fff"/>
+              <circle cx="160" cy="120" r="1.3" fill="#fff"/>
+
+              <!-- nose -->
+              <path d="M140 129 Q143 138 138 145" stroke="#c3958d" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+              <!-- lips -->
+              <path d="M128 159 Q139 164 150 158" stroke="#c98e88" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+
+              <!-- blush -->
+              <ellipse cx="112" cy="145" rx="10" ry="4.4" fill="#efb3b7" opacity="0.18"/>
+              <ellipse cx="165" cy="142" rx="10" ry="4.4" fill="#efb3b7" opacity="0.15"/>
+
+              <!-- clothes -->
+              <path d="M84 232 C101 211, 117 203, 132 203 C147 203, 166 210, 183 232
+                       L200 320 L61 320 Z"
+                    fill="#ffffff"/>
+              <path d="M67 224 C86 208, 102 202, 127 202 C156 202, 174 211, 194 230
+                       L206 320 L148 320 L143 246 L113 246 L108 320 L54 320 Z"
+                    fill="url(#mhShirt)"/>
+              <path d="M112 205 L128 230 L145 205" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="player-info">
+          <div class="name">이민현</div>
+          <div class="score" id="myScore">0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="choice-area">
+      <div class="choice-card">
+        <div class="choice-label">이세정의 선택</div>
+        <div class="choice-value" id="sejeongChoice">❔</div>
+      </div>
+      <div class="choice-card">
+        <div class="choice-label">이민현의 선택</div>
+        <div class="choice-value" id="myChoice">❔</div>
+      </div>
+    </div>
+
+    <div class="status">
+      <div class="round" id="roundText">1라운드</div>
+      <div class="message" id="resultText">선택해주세요!</div>
+    </div>
+
+    <div class="btns">
+      <button class="play-btn" onclick="playGame('가위', '✌️')">✌️ 가위</button>
+      <button class="play-btn" onclick="playGame('바위', '✊')">✊ 바위</button>
+      <button class="play-btn" onclick="playGame('보', '✋')">✋ 보</button>
+    </div>
+
+    <div class="reset-wrap">
+      <button class="reset-btn" onclick="resetGame()">다시 시작</button>
+    </div>
+
+    <div class="history" id="historyBox">현재 경기 기록: 아직 시작 전</div>
+  </div>
+
+  <div class="overlay" id="jellyOverlay">
+    <div class="modal">
+      <div class="jelly-box">
+        <svg viewBox="0 0 220 220" aria-label="젤리 캐릭터">
+          <defs>
+            <linearGradient id="jBg" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0%" stop-color="#fff6fb"/>
+              <stop offset="100%" stop-color="#fffdfd"/>
+            </linearGradient>
+          </defs>
+
+          <ellipse cx="108" cy="190" rx="55" ry="12" fill="rgba(0,0,0,0.08)"/>
+          <circle cx="38" cy="30" r="4" fill="#fff1f6"/>
+          <circle cx="182" cy="58" r="5" fill="#fff1f6"/>
+          <circle cx="55" cy="172" r="4" fill="#fff1f6"/>
+
+          <circle cx="90" cy="55" r="18" fill="#fff"/>
+          <circle cx="131" cy="55" r="18" fill="#fff"/>
+          <ellipse cx="110" cy="90" rx="60" ry="56" fill="url(#jBg)"/>
+          <ellipse cx="110" cy="145" rx="48" ry="40" fill="#fff"/>
+          <ellipse cx="110" cy="148" rx="40" ry="28" fill="#ffdce7"/>
+
+          <ellipse cx="88" cy="92" rx="8" ry="9" fill="#222"/>
+          <ellipse cx="132" cy="92" rx="8" ry="9" fill="#222"/>
+          <circle cx="90" cy="90" r="2" fill="#fff"/>
+          <circle cx="134" cy="90" r="2" fill="#fff"/>
+
+          <ellipse cx="110" cy="107" rx="9" ry="7" fill="#7c6360"/>
+          <path d="M96 118 Q110 132 124 118" stroke="#444" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M103 125 Q110 137 117 125" fill="#ff8db0"/>
+
+          <ellipse cx="74" cy="168" rx="15" ry="22" fill="#fff"/>
+          <ellipse cx="146" cy="168" rx="15" ry="22" fill="#fff"/>
+          <circle cx="65" cy="142" r="17" fill="#fff"/>
+          <rect x="71" y="126" width="78" height="45" rx="20" fill="#ffd9e4"/>
+
+          <circle cx="40" cy="150" r="24" fill="#fff"/>
+        </svg>
+      </div>
+      <h2>젤리 등장! 🐶</h2>
+      <p>
+        이세정이 최종 승리했어요.<br />
+        복슬복슬한 젤리가 응원하러 왔어요!
+      </p>
+      <button class="close-btn" onclick="closeJelly()">다시 경기하기</button>
+    </div>
+  </div>
+
+  <script>
+    const choices = [
+      { name: "가위", emoji: "✌️" },
+      { name: "바위", emoji: "✊" },
+      { name: "보", emoji: "✋" }
+    ];
+
+    let sejeongScore = 0;
+    let myScore = 0;
+    let round = 1;
+    let gameEnded = false;
+    let history = [];
+
+    const sejeongScoreEl = document.getElementById("sejeongScore");
+    const myScoreEl = document.getElementById("myScore");
+    const sejeongChoiceEl = document.getElementById("sejeongChoice");
+    const myChoiceEl = document.getElementById("myChoice");
+    const resultTextEl = document.getElementById("resultText");
+    const roundTextEl = document.getElementById("roundText");
+    const historyBoxEl = document.getElementById("historyBox");
+    const jellyOverlayEl = document.getElementById("jellyOverlay");
+
+    function getAiChoice() {
+      return choices[Math.floor(Math.random() * choices.length)];
+    }
+
+    function judge(my, ai) {
+      if (my === ai) return "draw";
+
+      if (
+        (my === "가위" && ai === "보") ||
+        (my === "바위" && ai === "가위") ||
+        (my === "보" && ai === "바위")
+      ) {
+        return "win";
+      }
+
+      return "lose";
+    }
+
+    function updateBoard() {
+      sejeongScoreEl.textContent = sejeongScore;
+      myScoreEl.textContent = myScore;
+      roundTextEl.textContent = `${round}라운드`;
+    }
+
+    function finishMatch() {
+      gameEnded = true;
+
+      if (sejeongScore >= 2) {
+        resultTextEl.textContent = "이세정 최종 승리! 💖";
+        jellyOverlayEl.classList.add("show");
+      } else if (myScore >= 2) {
+        resultTextEl.textContent = "이민현 최종 승리! 🎉";
+      }
+    }
+
+    function playGame(myChoiceName, myEmoji) {
+      if (gameEnded) return;
+
+      const ai = getAiChoice();
+
+      myChoiceEl.textContent = myEmoji;
+      sejeongChoiceEl.textContent = ai.emoji;
+
+      const result = judge(myChoiceName, ai.name);
+
+      if (result === "win") {
+        myScore++;
+        resultTextEl.textContent = "이번 판은 이민현 승! 😎";
+        history.push(`${round}R: 이민현 승 (${myChoiceName} vs ${ai.name})`);
+      } else if (result === "lose") {
+        sejeongScore++;
+        resultTextEl.textContent = "이번 판은 이세정 승! ✨";
+        history.push(`${round}R: 이세정 승 (${ai.name} vs ${myChoiceName})`);
+      } else {
+        resultTextEl.textContent = "무승부! 다시 갑니다 🤝";
+        history.push(`${round}R: 무승부 (${myChoiceName} vs ${ai.name})`);
+      }
+
+      historyBoxEl.textContent = "현재 경기 기록: " + history.join(" / ");
+      updateBoard();
+
+      if (sejeongScore >= 2 || myScore >= 2) {
+        finishMatch();
+        return;
+      }
+
+      round++;
+      updateBoard();
+    }
+
+    function resetGame() {
+      sejeongScore = 0;
+      myScore = 0;
+      round = 1;
+      gameEnded = false;
+      history = [];
+
+      sejeongChoiceEl.textContent = "❔";
+      myChoiceEl.textContent = "❔";
+      resultTextEl.textContent = "선택해주세요!";
+      historyBoxEl.textContent = "현재 경기 기록: 아직 시작 전";
+      jellyOverlayEl.classList.remove("show");
+
+      updateBoard();
+    }
+
+    function closeJelly() {
+      jellyOverlayEl.classList.remove("show");
+      resetGame();
+    }
+
+    updateBoard();
+  </script>
+</body>
+</html>
